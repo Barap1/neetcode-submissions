@@ -1,0 +1,24 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:
+        dummy = ListNode(-1, head)
+        lp = dummy
+        curr = head
+        for i in range(left - 1):
+            lp = curr
+            curr = curr.next
+
+        prev = None
+        for i in range(right - left + 1):
+            np = curr.next
+            curr.next = prev
+            prev = curr
+            curr = np
+
+        lp.next.next = curr
+        lp.next = prev
+        return dummy.next
